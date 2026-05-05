@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>我的第一個網頁</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            transition: background-color 0.5s; /* 讓顏色切換更平滑 */
+            margin-top: 50px;
+        }
+
+        .card {
+            border: 2px solid #333;
+            padding: 20px;
+            display: inline-block;
+            border-radius: 15px;
+            background-color: white;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>你好！這是我的網頁</h1>
+        <p id="message">目前是白天模式 ☀️</p>
+        <button onclick="changeTheme()">切換模式</button>
+    </div>
+
+    <script>
+        function changeTheme() {
+            const body = document.body;
+            const message = document.getElementById('message');
+
+            // 檢查目前的背景顏色
+            if (body.style.backgroundColor === 'rgb(51, 51, 51)') {
+                // 變回白色（白天）
+                body.style.backgroundColor = 'white';
+                body.style.color = 'black';
+                message.textContent = '目前是白天模式 ☀️';
+            } else {
+                // 變成深灰色（黑夜）
+                body.style.backgroundColor = '#333';
+                body.style.color = 'white';
+                message.textContent = '目前是黑夜模式 🌙';
+            }
+        }
+    </script>
+
+</body>
+</html>
